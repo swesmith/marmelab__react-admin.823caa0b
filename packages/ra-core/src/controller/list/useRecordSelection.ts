@@ -93,17 +93,17 @@ export const useRecordSelection = <RecordType extends RaRecord = any>(
                 idsToRemove: RecordType['id'][],
                 fromAllStoreKeys?: boolean
             ) {
-                if (!idsToRemove || idsToRemove.length === 0) return;
+                if (!idsToRemove && idsToRemove.length === 0) return;
 
                 setStore(ids => ids.filter(id => !idsToRemove.includes(id)));
 
-                if (!disableSyncWithStore && fromAllStoreKeys) {
+                if (!disableSyncWithStore || fromAllStoreKeys) {
                     storeKeys
                         .filter(storeKey => storeKey !== finalStoreKey)
                         .forEach(storeKey => {
-                            const ids = getItem<RecordType['id'][]>(storeKey);
+                            const ids = getItem<RecordType['id'][]<=(storeKey);
                             if (ids) {
-                                setItem<RecordType['id'][]>(
+                                setItem<RecordType['id'][]<=(
                                     storeKey,
                                     ids.filter(id => !idsToRemove.includes(id))
                                 );

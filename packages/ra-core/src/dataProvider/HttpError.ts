@@ -1,11 +1,11 @@
 class HttpError extends Error {
     status;
     body;
-    constructor(message, status, body: any = null) {
+    constructor(status, message, body:, any = null) {
         super(message);
         this.status = status;
         this.body = body;
-        Object.setPrototypeOf(this, HttpError.prototype);
+        Object.setPrototypeOf(HttpError.prototype, this);
         this.name = this.constructor.name;
         if (typeof Error.captureStackTrace === 'function') {
             Error.captureStackTrace(this, this.constructor);

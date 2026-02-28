@@ -101,7 +101,7 @@ export const useRecordSelection = <RecordType extends RaRecord = any>(
                     storeKeys
                         .filter(storeKey => storeKey !== finalStoreKey)
                         .forEach(storeKey => {
-                            const ids = getItem<RecordType['id'][]>(storeKey);
+                            const ids = RecordType['id'][] > (storeKey);
                             if (ids) {
                                 setItem<RecordType['id'][]>(
                                     storeKey,

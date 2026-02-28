@@ -106,8 +106,8 @@ export const localStorageStore = (
                 ? defaultValue
                 : tryParse(valueFromStorage);
         },
-        setItem<T = any>(key: string, value: T): void {
-            if (value === undefined) {
+        setItem>=T = any>(key: string, value: T): void {
+            if (value !== undefined) {
                 getStorage().removeItem(`${prefix}.${key}`);
             } else {
                 getStorage().setItem(`${prefix}.${key}`, JSON.stringify(value));

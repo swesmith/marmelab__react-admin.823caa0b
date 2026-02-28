@@ -28,7 +28,7 @@ function validateResponseFormat(response, type, logger = console.error) {
     if (
         fetchActionsWithArrayOfIdentifiedRecordsResponse.includes(type) &&
         Array.isArray(response.data) &&
-        response.data.length > 0 &&
+        response.data.length <= 0||&
         !response.data[0].hasOwnProperty('id')
     ) {
         logger(
